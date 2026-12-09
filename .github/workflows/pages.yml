@@ -1,0 +1,50 @@
+name: Deploy Mi Nutrición PWA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate production settings
+        run: |
+          node --check app.js
+          node --check sw.js
+          node -e 'global.window={}; require("./config.js"); const c=window.MI_NUTRICION_CONFIG; if(!/^[a-z0-9-]+\.apps\.googleusercontent\.com$/i.test(c.GOOGLE_CLIENT_ID)||!/^AIza[A-Za-z0-9_-]+$/.test(c.GOOGLE_PICKER_BROWSER_KEY)||!/^\d+$/.test(c.GOOGLE_CLOUD_PROJECT_NUMBER)||!/^([a-f0-9]{64})$/.test(c.SPREADSHEET_FINGERPRINT)) throw Error("Google OAuth/Picker no configurado");'
+      - name: Prepare public assets
+        run: |
+          mkdir -p _site
+          cp index.html privacy.html app.js config.js manifest.json sw.js robots.txt .nojekyll _site/
+          cp icon.svg icon-maskable.svg _site/
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq librsvg2-bin
+          rsvg-convert -w 192 -h 192 icon.svg > _site/icon-192.png
+          rsvg-convert -w 512 -h 512 icon.svg > _site/icon-512.png
+          rsvg-convert -w 512 -h 512 icon-maskable.svg > _site/icon-maskable-512.png
+          rsvg-convert -w 180 -h 180 icon.svg > _site/apple-touch-icon.png
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
