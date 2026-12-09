@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#102f28">
+<title>Privacidad - Mi Nutricion</title>
+<style>
+body{margin:0;background:#f4f7f4;color:#172b25;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;padding:24px}.card{max-width:720px;margin:30px auto;background:#fff;border:1px solid #e7ede8;border-radius:22px;padding:28px;box-shadow:0 14px 36px #203b2b0d}h1{margin-top:0}a{color:#176b50}small{color:#718078}
+</style>
+</head>
+<body><main class="card">
+<h1>Privacidad de Mi Nutricion</h1>
+<p>Mi Nutricion es una aplicacion personal para consultar el diario de alimentacion, el peso y el entrenamiento guardados en una hoja de calculo de Google del propietario.</p>
+<h2>Datos y permisos</h2>
+<ul>
+<li>La aplicación solicita el permiso por archivo de Google Drive (drive.file) para consultar y actualizar la hoja que el propietario selecciona en Google Picker.</li>
+<li>Google Auth Platform en modo Personal restringe la autorización a la cuenta creadora y Google Sheets aplica los permisos privados del archivo.</li>
+<li>El token de acceso se mantiene en memoria durante la sesion del navegador. No se guarda en localStorage, sessionStorage ni IndexedDB.</li>
+<li>La aplicacion no envia datos nutricionales, peso ni notas de entrenamiento a un servidor propio.</li>
+<li>El service worker almacena unicamente archivos estaticos de la interfaz. No almacena respuestas de Google Sheets ni datos personales.</li>
+<li>La aplicacion no usa publicidad, analitica ni rastreadores.</li>
+</ul>
+<h2>Datos que consulta o modifica</h2>
+<p>Consulta el diario de alimentacion, la configuracion nutricional, el registro de peso, las notas de entrenamiento y las posiciones de seguros. Puede agregar un pesaje y actualizar las posiciones de seguros. Las comidas siguen registrandose mediante el conector Mi Nutricion de ChatGPT.</p>
+<h2>Revocar el acceso</h2>
+<p>El propietario puede revocar el acceso de Mi Nutricion desde la configuracion de seguridad de su cuenta Google. Tambien puede cerrar la sesion desde la aplicacion.</p>
+<p><a href="./">Volver a Mi Nutricion</a></p>
+<small>Documento informativo para uso personal.</small>
+</main></body></html>
